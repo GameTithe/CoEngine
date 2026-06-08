@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="engine">
+      <UniqueIdentifier>{24c58474-78a4-405e-83c5-b13c8fc1f5dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="assets">
+      <UniqueIdentifier>{44d88d8d-d541-4f48-9714-7af0d1a8080c}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="CoEngine.cpp" />
+    <ClCompile Include="..\engine\CommandBuffer.cpp"><Filter>engine</Filter></ClCompile>
+    <ClCompile Include="..\engine\Context.cpp"><Filter>engine</Filter></ClCompile>
+    <ClCompile Include="..\engine\DescriptorPool.cpp"><Filter>engine</Filter></ClCompile>
+    <ClCompile Include="..\engine\GuiRenderer.cpp"><Filter>engine</Filter></ClCompile>
+    <ClCompile Include="..\engine\Image2D.cpp"><Filter>engine</Filter></ClCompile>
+    <ClCompile Include="..\engine\Logger.cpp"><Filter>engine</Filter></ClCompile>
+    <ClCompile Include="..\engine\MappedBuffer.cpp"><Filter>engine</Filter></ClCompile>
+    <ClCompile Include="..\engine\Pipeline.cpp"><Filter>engine</Filter></ClCompile>
+    <ClCompile Include="..\engine\PipelineGui.cpp"><Filter>engine</Filter></ClCompile>
+    <ClCompile Include="..\engine\Sampler.cpp"><Filter>engine</Filter></ClCompile>
+    <ClCompile Include="..\engine\Shader.cpp"><Filter>engine</Filter></ClCompile>
+    <ClCompile Include="..\engine\ShaderManager.cpp"><Filter>engine</Filter></ClCompile>
+    <ClCompile Include="..\engine\Swapchain.cpp"><Filter>engine</Filter></ClCompile>
+    <ClCompile Include="..\engine\VulkanTools.cpp"><Filter>engine</Filter></ClCompile>
+    <ClCompile Include="..\engine\Window.cpp"><Filter>engine</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\engine\BarrierHelper.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\CommandBuffer.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\Context.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\DescriptorPool.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\DescriptorSet.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\GuiRenderer.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\Image2D.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\Logger.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\MappedBuffer.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\Pipeline.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\PushConstants.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\ResourceBinding.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\Sampler.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\Shader.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\ShaderManager.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\Swapchain.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\VulkanTools.h"><Filter>engine</Filter></ClInclude>
+    <ClInclude Include="..\engine\Window.h"><Filter>engine</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\assets\shaders\imgui.frag"><Filter>assets</Filter></None>
+    <None Include="..\assets\shaders\imgui.frag.spv"><Filter>assets</Filter></None>
+    <None Include="..\assets\shaders\imgui.vert"><Filter>assets</Filter></None>
+    <None Include="..\assets\shaders\imgui.vert.spv"><Filter>assets</Filter></None>
+  </ItemGroup>
+</Project>

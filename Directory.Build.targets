@@ -1,0 +1,29 @@
+<Project>
+  <PropertyGroup Condition="'$(Platform)'=='x64'">
+    <VulkanVcpkgRoot Condition="'$(VulkanVcpkgRoot)'=='' and Exists('$(MSBuildThisFileDirectory)vcpkg_installed\x64-windows\')">$(MSBuildThisFileDirectory)vcpkg_installed\x64-windows\</VulkanVcpkgRoot>
+    <VulkanVcpkgRoot Condition="'$(VulkanVcpkgRoot)'=='' and Exists('$(MSBuildThisFileDirectory)_build\vcpkg_installed\x64-windows\')">$(MSBuildThisFileDirectory)_build\vcpkg_installed\x64-windows\</VulkanVcpkgRoot>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup Condition="'$(Platform)'=='x64'">
+    <ClCompile>
+      <AdditionalOptions>%(AdditionalOptions) /utf-8</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(MSBuildThisFileDirectory);$(MSBuildThisFileDirectory)engine;$(VULKAN_SDK)\include;$(VulkanVcpkgRoot)include;$(VulkanVcpkgRoot)include\spirv-reflect;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>GLM_ENABLE_EXPERIMENTAL;GLM_FORCE_RADIANS;GLM_FORCE_DEPTH_ZERO_TO_ONE;GLFW_INCLUDE_VULKAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;HAS_SPIRV_REFLECT;GLFW_DLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <AdditionalLibraryDirectories Condition="'$(Configuration)'=='Debug'">$(VulkanVcpkgRoot)debug\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories Condition="'$(Configuration)'!='Debug'">$(VulkanVcpkgRoot)lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(VULKAN_SDK)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies Condition="'$(Configuration)'=='Debug'">glfw3dll.lib;imguid.lib;spirv-reflect-static.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies Condition="'$(Configuration)'!='Debug'">glfw3dll.lib;imgui.lib;spirv-reflect-static.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+
+  <Target Name="CopyCoEngineRuntimeDependencies" AfterTargets="Build" Condition="'$(Platform)'=='x64'">
+    <ItemGroup>
+      <CoEngineRuntimeDll Include="$(VulkanVcpkgRoot)debug\bin\glfw3.dll" Condition="'$(Configuration)'=='Debug' and Exists('$(VulkanVcpkgRoot)debug\bin\glfw3.dll')" />
+      <CoEngineRuntimeDll Include="$(VulkanVcpkgRoot)bin\glfw3.dll" Condition="'$(Configuration)'!='Debug' and Exists('$(VulkanVcpkgRoot)bin\glfw3.dll')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(CoEngineRuntimeDll)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" Condition="@(CoEngineRuntimeDll) != ''" />
+  </Target>
+</Project>
